@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import apiList from "../data/apis.json"; 
+import apiList from "../data/apis.json";
 
 export default function ApiMonitor() {
   const [apis, setApis] = useState(
-    apiList.map(api => ({
+    apiList.map((api) => ({
       ...api,
       status: "pending",
       statusDescription: "Checking...",
@@ -13,21 +13,35 @@ export default function ApiMonitor() {
   // Function to ping each API
   const checkApis = async () => {
     const updated = await Promise.all(
-      apis.map(async api => {
+      apis.map(async (api) => {
         try {
-          const response = await fetch(api.link+"/health", { method: "GET" });
-
-          if (response.ok) {
-            return {
-              ...api,
-              status: "good",
-              statusDescription: "Service is running",
-            };
-          } else {
+          // When url is incorrect
+          if (!api.link.startsWith("http")) {
             return {
               ...api,
               status: "failed",
-              statusDescription: "Service responded with error",
+              statusDescription: "Invalid API link",
+            };
+          }
+          const url = api.link + "health";
+          const response = await fetch(url, { method: "GET" });
+          
+          //   get the body and check
+          const body = await response.json();
+
+          // Check if service is up
+          if (response.ok && body.data.status === "Up") {
+            return {
+              ...api,
+              status: "good",
+              statusDescription: body.data.message,
+            };
+            // if service is not up
+          } else if (response.ok && body.data.status == "Down") {
+            return {
+              ...api,
+              status: "failed",
+              statusDescription: body.data.message,
             };
           }
         } catch (error) {

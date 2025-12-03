@@ -44,6 +44,13 @@ export default function ApiMonitor() {
               statusDescription: body.data.message,
             };
           }
+          else{
+            return {
+              ...api,
+              status: "failed",
+              statusDescription: "Service is critically down",
+            };
+          }
         } catch (error) {
           return {
             ...api,

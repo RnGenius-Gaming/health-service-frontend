@@ -1,0 +1,143 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+Center page content
+.page-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+
+  text-align: center;
+  background-color: blue;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.page-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+/* Grid layout for cards */
+.card-grid {
+  display: grid;
+  width: min-content;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Card styling */
+.card {
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  padding: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.card:hover {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+/* Card title */
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+   color: #555;
+}
+
+/* Card description */
+.card-desc {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.card-wrapper {
+     display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;      /* THIS MAKES ITEMS MOVE TO NEXT LINE */
+  gap: 20px;            /* Space between cards */
+  margin-top: 20px;
+
+}
+
+.status-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+/* Danger */
+.icon-danger {
+  background: #ffe5e5; /* light red */
+  color: #d9534f;      /* red */
+  box-shadow: 0 0 12px rgba(217, 83, 79, 0.4);
+}
+
+/* Warning */
+.icon-warning {
+  background: #fff7e0; /* soft golden */
+  color: #f0ad4e;      /* amber */
+  box-shadow: 0 0 12px rgba(240, 173, 78, 0.4);
+}
+
+/* Success */
+.icon-success {
+  background: #e6f9e6; /* light green */
+  color: #5cb85c;      /* green */
+  box-shadow: 0 0 12px rgba(92, 184, 92, 0.4);
+}

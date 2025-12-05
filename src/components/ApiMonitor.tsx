@@ -30,13 +30,6 @@ export default function ApiMonitor() {
               statusDescription: "Service responded with error",
             };
           }
-          else{
-            return {
-              ...api,
-              status: "failed",
-              statusDescription: "Service is critically down",
-            };
-          }
         } catch (error) {
           return {
             ...api,
